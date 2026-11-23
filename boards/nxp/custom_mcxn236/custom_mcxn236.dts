@@ -1,0 +1,63 @@
+/*
+ * Copyright (c) 2026 IAR Systems AB
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/dts-v1/;
+#include <nxp/mcx/mcxn/nxp_mcxn236.dtsi>
+#include "custom_mcxn236.dtsi"
+
+/ {
+  model = "CUSTOM NXP MCX N236 board";
+  compatible = "nxp,mcxn236", "nxp,mcx";
+
+  chosen {
+    zephyr,sram = &sram0;
+    zephyr,flash = &flash;
+  };
+
+  blink0_led: blink0-led {
+    compatible = "blink-gpio-led";
+    label = "Red LED";
+    led-gpios = <&gpio4 19 GPIO_ACTIVE_LOW>;
+    blink-period-ms = <100>;
+  };
+
+  blink1_led: blink1-led {
+    compatible = "blink-gpio-led";
+    label = "Green LED";
+    led-gpios = <&gpio4 17 GPIO_ACTIVE_LOW>;
+    blink-period-ms = <100>;
+  };
+
+  blink2_led: blink2-led {
+    compatible = "blink-gpio-led";
+    label = "Blue LED";
+    led-gpios = <&gpio4 18 GPIO_ACTIVE_LOW>;
+    blink-period-ms = <100>;
+  };
+  
+  blink3_led: blink3-led {
+    compatible = "blink-gpio-led";
+    label = "White LED";
+    led-gpios = <&gpio0 14 GPIO_ACTIVE_LOW>;
+    blink-period-ms = <100>;
+  };
+  
+  custom_button_0: custom_button_0 {
+    compatible = "custom-button";
+    gpios = <&gpio0 20 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+    label = "Custom button";
+    status = "okay";
+  };  
+};
+
+&gpio0 {
+  status = "okay";
+};
+
+&gpio4 {
+  status = "okay";
+};
+
+

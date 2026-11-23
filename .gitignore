@@ -2,6 +2,13 @@
 .vscode
 *.swp
 *~
+*.custom_argvars
+LaunchProject*
+*.ew?
+.cache/
+settings/
+Debug/
+Default/
 
 # python
 .venv
@@ -9,8 +16,6 @@
 # build
 /build*
 /twister-out*
+_build*
 
 __pycache__/
-
-# docs
-/doc/_build*

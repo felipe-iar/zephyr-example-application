@@ -1,0 +1,102 @@
+/*
+ * Copyright (c) 2026 IAR Systems AB
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/dts-v1/;
+#include <st/c5/stm32c562Xe.dtsi>
+#include <st/c5/stm32c5(5-6)2r(c-e)tx-pinctrl.dtsi>
+#include <zephyr/dt-bindings/input/input-event-codes.h>
+
+/ {
+  model = "CUSTOM ST STM32C562RE board";
+  compatible = "st,custom_c562re";
+
+  chosen {
+    zephyr,sram = &sram1;
+    zephyr,flash = &flash0;
+  };
+
+  blink0_led: blink0-led {
+    compatible = "blink-gpio-led";
+    led-gpios = <&gpioa 5 GPIO_ACTIVE_HIGH>;
+    blink-period-ms = <100>;
+  };
+
+  blink1_led: blink1-led {
+    compatible = "blink-gpio-led";
+    led-gpios = <&gpioc 7 GPIO_ACTIVE_LOW>;
+    blink-period-ms = <100>;
+  };
+
+  blink2_led: blink2-led {
+    compatible = "blink-gpio-led";
+    led-gpios = <&gpioc 8 GPIO_ACTIVE_LOW>;
+    blink-period-ms = <100>;
+  };
+
+  blink3_led: blink3-led {
+    compatible = "blink-gpio-led";
+    led-gpios = <&gpiob 5 GPIO_ACTIVE_LOW>;
+    blink-period-ms = <100>;
+  };
+
+
+  custom_button_0: custom_button_0 {
+    compatible = "custom-button";
+    gpios = <&gpioc 13 GPIO_ACTIVE_HIGH>;
+    label = "Custom button";
+    status = "okay";
+  };  
+};
+
+&gpioa {
+  status = "okay";
+};
+
+&gpiob {
+  status = "okay";
+};
+
+&gpioc {
+  status = "okay";
+};
+
+&gpiod {
+  status = "okay";
+};
+
+&clk_lsi {
+  status = "okay";
+};
+
+&clk_hse {
+  clock-frequency = <DT_FREQ_M(24)>;
+  status = "okay";
+};
+
+&clk_psis {
+	clock-frequency = <DT_FREQ_M(144)>;
+	status = "okay";
+};
+
+&clk_psidiv3 {
+	clock-frequency = <DT_FREQ_M(48)>;
+	status = "okay";
+};
+
+&rcc {
+  clocks = <&clk_psis>;
+  clock-frequency = <DT_FREQ_M(144)>;
+  ahb-prescaler = <1>;
+  apb1-prescaler = <2>;
+  apb2-prescaler = <2>;
+  apb3-prescaler = <2>;
+  st,psi-frequency = <144>;
+  st,psi-source = "HSE";
+};
+
+&clk48 {
+	clocks = <&rcc STM32_SRC_PSIDIV3 CK48_SEL(1)>;
+	status = "okay";
+};
