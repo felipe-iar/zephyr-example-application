@@ -1,0 +1,12 @@
+identifier: custom_ra4l1
+name: CUSTOM Renesas RA4L1
+vendor: renesas
+type: mcu
+arch: arm
+ram: 64
+flash: 512
+toolchain:
+  - iar
+  - zephyr
+supported:
+  - gpio

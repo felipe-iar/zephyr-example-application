@@ -1,4 +1,4 @@
-# Copyright (c) 2021 Nordic Semiconductor ASA
+# Copyright (c) 2026 IAR Systems AB
 # SPDX-License-Identifier: Apache-2.0
 
 manifest:
@@ -17,6 +17,8 @@ manifest:
         # By using name-allowlist we can clone only the modules that are
         # strictly needed by the application.
         name-allowlist:
-          - cmsis_6    # required by the ARM port for Cortex-M
-          - hal_nordic # required by the custom_plank board (Nordic based)
-          - hal_stm32  # required by the nucleo_f302r8 board (STM32 based)
+          - cmsis_6     # required for the Arm Cortex-M support
+          - hal_nxp     # required for the NXP boards
+          - hal_renesas # required for the Renesas Boards
+          - hal_stm32   # required for the ST boards
+

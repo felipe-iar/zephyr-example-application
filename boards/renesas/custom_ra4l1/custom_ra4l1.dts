@@ -1,0 +1,77 @@
+/*
+ * Copyright (c) 2026 IAR Systems AB
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/dts-v1/;
+#include <renesas/ra/ra4/r7fa4l1bd4cfp.dtsi>
+#include <zephyr/dt-bindings/gpio/gpio.h>
+#include <zephyr/dt-bindings/input/input-event-codes.h>
+
+/ {
+  model = "CUSTOM Renesas RA4L1-EK board";
+  compatible = "iar,custom_ra4l1";
+
+  chosen {
+    zephyr,sram = &sram0;
+    zephyr,flash = &code_flash;
+  };
+
+  blink0_led: blink0-led {
+    compatible = "blink-gpio-led";
+    led-gpios = <&ioport6 9 GPIO_ACTIVE_HIGH>;
+    blink-period-ms = <100>;
+  };
+
+  blink1_led: blink1-led {
+    compatible = "blink-gpio-led";
+    led-gpios = <&ioport6 10 GPIO_ACTIVE_HIGH>;
+    blink-period-ms = <100>;
+  };
+
+  blink2_led: blink2-led {
+    compatible = "blink-gpio-led";
+    led-gpios = <&ioport6 1 GPIO_ACTIVE_HIGH>;
+    blink-period-ms = <100>;
+  };
+
+  blink3_led: blink3-led {
+    compatible = "blink-gpio-led";
+    led-gpios = <&ioport1 0 GPIO_ACTIVE_HIGH>;
+    blink-period-ms = <100>;
+  };
+  
+  custom_button_0: custom_button_0 {
+    compatible = "custom-button";
+    gpios = <&ioport0 0 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
+    label = "Custom button";
+    status = "okay";
+  };  
+};
+
+&ioport0 {
+  status = "okay";
+};
+
+&ioport1 {
+  status = "okay";
+};
+
+&ioport6 {
+  status = "okay";
+};
+
+&xtal {
+	clock-frequency = <DT_FREQ_M(8)>;
+	mosel = <0>;
+	#clock-cells = <0>;
+	status = "okay";
+};
+
+&pll {
+	clocks = <&xtal>;
+	div = <1>;
+	mul = <10 0>;
+	status = "okay";
+};
+
