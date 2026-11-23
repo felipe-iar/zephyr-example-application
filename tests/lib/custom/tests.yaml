@@ -1,8 +1,10 @@
 common:
   tags: extensibility
   integration_platforms:
-    - custom_plank
-    - qemu_cortex_m3
+    - custom_aca
+    - custom_c562re
+    - custom_ra4l1
+    - custom_mcxn236
 tests:
   lib.custom: {}
   lib.custom.non_default:

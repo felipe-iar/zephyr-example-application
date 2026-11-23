@@ -1,0 +1,6 @@
+board:
+  name: custom_c562re
+  full_name: CUSTOM-STM32C562RE
+  vendor: st
+  socs:
+    - name: stm32c562xx

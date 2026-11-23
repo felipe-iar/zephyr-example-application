@@ -1,0 +1,13 @@
+identifier: custom_mcxn236
+name: CUSTOM NXP MCX N236
+vendor: nxp
+type: mcu
+arch: arm
+ram: 256
+flash: 1024
+toolchain:
+  - iar
+  - gnuarmemb
+  - zephyr
+supported:
+  - gpio
